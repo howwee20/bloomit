@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header-module">
+            <h1>Bloom</h1>
+            <h2 id="sobriety-clock">00d : 00h : 00m : 00s</h2>
+        </header>
+
+        <main>
+            <section class="control-module">
+                <button id="log-craving-btn">Log a Craving</button>
+                <input type="text" id="craving-note" placeholder="(Optional) Trigger/Note...">
+                <button id="urge-timer-btn">Start 15-Min Urge Timer</button>
+                <div id="urge-timer-display"></div>
+            </section>
+
+            <section class="dashboard-module">
+                <div class="dashboard-metric">
+                    <h3>Total Cravings</h3>
+                    <span id="total-cravings">0</span>
+                </div>
+                <div class="dashboard-metric">
+                    <h3>Set Sobriety Start Time</h3>
+                    <input type="datetime-local" id="start-date-input">
+                </div>
+                <div class="chart-container">
+                    <canvas id="craving-chart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
