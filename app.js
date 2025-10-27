@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalCravingsSpan = document.getElementById('total-cravings');
     const startDateInput = document.getElementById('start-date-input');
     const cravingChartCanvas = document.getElementById('craving-chart');
+    const notesList = document.getElementById('notes-list');
 
     // State
     let sobrietyStartDate = localStorage.getItem('sobrietyStartDate');
@@ -111,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /**
-     * Renders all dashboard components (total cravings, chart).
+     * Renders all dashboard components (total cravings, chart, and notes).
      */
     function renderDashboard() {
         // Update total cravings count
@@ -126,9 +127,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Render chart
         if (cravingChart) {
-            cravingChart.destroy(); // Destroy old chart instance to prevent issues
+            cravingChart.destroy();
         }
-
         cravingChart = new Chart(cravingChartCanvas, {
             type: 'bar',
             data: {
@@ -147,32 +147,40 @@ document.addEventListener('DOMContentLoaded', () => {
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: {
-                            color: 'rgba(224, 224, 224, 0.8)',
-                            stepSize: 1
-                        },
-                         grid: {
-                            color: 'rgba(224, 224, 224, 0.2)'
-                        }
+                        ticks: { color: 'rgba(224, 224, 224, 0.8)', stepSize: 1 },
+                        grid: { color: 'rgba(224, 224, 224, 0.2)' }
                     },
                     x: {
-                        ticks: {
-                            color: 'rgba(224, 224, 224, 0.8)'
-                        },
-                         grid: {
-                            color: 'rgba(224, 224, 224, 0.2)'
-                        }
+                        ticks: { color: 'rgba(224, 224, 224, 0.8)' },
+                        grid: { color: 'rgba(224, 224, 224, 0.2)' }
                     }
                 },
                 plugins: {
-                    legend: {
-                        labels: {
-                            color: 'rgba(224, 224, 224, 0.8)'
-                        }
-                    }
+                    legend: { labels: { color: 'rgba(224, 224, 224, 0.8)' } }
                 }
             }
         });
+
+        // Render craving notes
+        notesList.innerHTML = '';
+        cravings
+            .slice()
+            .reverse()
+            .filter(craving => craving.note) // Only include cravings with a note
+            .forEach(craving => {
+                const li = document.createElement('li');
+                const timestamp = new Date(craving.timestamp);
+                const formattedTime = timestamp.toLocaleDateString(undefined, {
+                    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+
+                const strong = document.createElement('strong');
+                strong.textContent = `${formattedTime}: `;
+
+                li.appendChild(strong);
+                li.append(document.createTextNode(craving.note));
+                notesList.appendChild(li);
+            });
     }
 
     /**
